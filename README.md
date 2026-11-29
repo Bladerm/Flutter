@@ -83,3 +83,10 @@ TaskFlow distingue cuatro estados al consultar las tareas:
   Cómo provocarlo: poner la red en modo Offline (F12 → Network) y pulsar actualizar.
 
 "Reintentar" vuelve a consultar la API sin reiniciar la app.
+
+## Operaciones de escritura (CRUD)
+
+TaskFlow crea (POST), edita el título (PATCH) y elimina (DELETE) tareas.
+JSONPlaceholder solo simula las escrituras: responde correctamente pero no
+guarda los cambios, por lo que al reiniciar o recargar la lista vuelven
+los datos originales.
