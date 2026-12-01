@@ -86,7 +86,8 @@ class TaskDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final task = context.watch<TasksViewModel>().findTask(taskId);
+    final viewModel = context.watch<TasksViewModel>();
+    final task = viewModel.findTask(taskId);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Detalle de tarea')),
@@ -120,12 +121,16 @@ class TaskDetailScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton(
-                  onPressed: () => _editTitle(context, task),
+                  onPressed: viewModel.isSaving
+                      ? null
+                      : () => _editTitle(context, task),
                   child: const Text('Editar título'),
                 ),
                 const SizedBox(height: 12),
                 OutlinedButton.icon(
-                  onPressed: () => _deleteTask(context, task),
+                  onPressed: viewModel.isSaving
+                      ? null
+                      : () => _deleteTask(context, task),
                   icon: const Icon(Icons.delete_outline),
                   label: const Text('Eliminar tarea'),
                 ),
