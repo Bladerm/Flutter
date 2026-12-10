@@ -90,3 +90,26 @@ TaskFlow crea (POST), edita el título (PATCH) y elimina (DELETE) tareas.
 JSONPlaceholder solo simula las escrituras: responde correctamente pero no
 guarda los cambios, por lo que al reiniciar o recargar la lista vuelven
 los datos originales.
+
+## TaskFlow
+Problema y usuario objetivo.
+
+## Requisitos
+Flutter SDK, Android SDK y un emulador o teléfono.
+
+## Instalación
+flutter pub get
+flutter run
+
+## Arquitectura
+View → ViewModel → Repository → TaskApiService → API.
+
+## API y limitaciones
+URL, endpoints, campos JSON y qué cambios son simulados.
+
+## Pruebas
+flutter analyze
+flutter test
+
+## Capturas
+Lista, detalle, formulario y manejo de errores.
